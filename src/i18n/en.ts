@@ -124,7 +124,7 @@ const en = {
       outdoor: {
         title: 'Outdoor events',
         description:
-          'We organize sporting and outdoor events for people who love the mountains and an active lifestyle.',
+          'We organise sporting and outdoor events for people who love the mountains and an active lifestyle',
       },
 
       education: {
@@ -157,7 +157,7 @@ const en = {
     hero: {
       title: 'Trails',
       description:
-        'We explore, maintain and promote mountain trails in the Tryavna area and the Central Balkan Mountains.',
+        'We explore, maintain and promote mountain trails in the Tryavna area and the Central Balkan Mountains',
     },
 
     overview: {
@@ -221,8 +221,16 @@ const en = {
         'Tryavna Tour 2027 is a mountain sports event in which participants choose a discipline, running or cycling, and a distance, 21 or 51 kilometres. It will take place on 18 and 19 September 2027.',
         'Both routes start and finish in Tryavna and loop around the town through the surrounding villages and ridges of the Balkan Mountains. The 21 km route climbs more than 600 metres, while the 51 km route climbs almost 2,000 metres and reaches nearly 1,500 metres above sea level.',
       ],
-      landmarksLead: 'The route passes through emblematic places and peaks of the Tryavna Balkan:',
-      landmarks: ['Mukhchenitsa', 'Bedek', 'Balgarka', 'Mukhnatite Skali', 'Vikanata Skala', 'Kilimyavkata'],
+      landmarksLead:
+        'The route passes through emblematic places and peaks of the Tryavna Balkan:',
+      landmarks: [
+        'Mukhchenitsa',
+        'Bedek',
+        'Balgarka',
+        'Mukhnatite Skali',
+        'Vikanata Skala',
+        'Kilimyavkata',
+      ],
     },
     profiles: {
       km21: 'Map and elevation profile of the 21K route',
