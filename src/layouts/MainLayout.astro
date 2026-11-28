@@ -5,18 +5,31 @@ import latinFontUrl from "@fontsource-variable/inter-tight/files/inter-tight-lat
 import cyrillicFontUrl from "@fontsource-variable/inter-tight/files/inter-tight-cyrillic-wght-normal.woff2?url";
 import Header from "../components/header/Header.astro";
 import Footer from "../components/footer/Footer.astro";
-import Analytics from '@vercel/analytics/astro'
 
 interface Props {
   title: string;
   description?: string;
   lang?: "bg" | "en";
 }
+const defaultDescriptions = {
+  bg: "ТРЪВНА – сдружение за опазване и популяризиране на планинските пътеки около Трявна и в Централния Балкан.",
+  en: "TRAVNA – NGO for preserving and promoting the mountain trails around Tryavna and the Central Balkan.",
+};
 const {
   title,
-  description = "TRAVNA – NGO for preserving and promoting the mountain trails around Tryavna and the Central Balkan.",
   lang = "en",
+  description = defaultDescriptions[lang],
 } = Astro.props;
+
+// Canonical address and the Bulgarian / English twins of this page
+const site = Astro.site ?? new URL("https://travna.org");
+const path = Astro.url.pathname;
+const bgPath = path.replace(/^\/en(\/|$)/, "/");
+const enPath = path.startsWith("/en") ? path : path === "/" ? "/en/" : `/en${path}`;
+const bgUrl = new URL(bgPath, site).href;
+const enUrl = new URL(enPath, site).href;
+const canonicalUrl = lang === "en" ? enUrl : bgUrl;
+const ogImage = new URL("/og-image.jpg", site).href;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -32,6 +45,23 @@ const {
     content={description}
   />
   <link rel="icon" href="/favicon.ico" />
+
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="bg" href={bgUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={bgUrl} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ТРЪВНА" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={lang === "bg" ? "bg_BG" : "en_GB"} />
+  <meta property="og:locale:alternate" content={lang === "bg" ? "en_GB" : "bg_BG"} />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Latin is always needed (nav shows "BG"/"EN" in Latin on every page);
        Cyrillic is only preloaded on Bulgarian pages. Preloading gives the
@@ -58,6 +88,5 @@ const {
       document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
     </script>
 
-    <Analytics />
 </body>
 </html>
