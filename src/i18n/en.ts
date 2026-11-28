@@ -156,7 +156,7 @@ const en = {
         education: 'Educational',
       },
       links: {
-        document: 'Document',
+        document: 'Information',
         website: 'Website',
         results: 'Results',
       },

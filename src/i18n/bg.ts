@@ -131,7 +131,7 @@ const bg = {
         education: 'Образователно',
       },
       links: {
-        document: 'Документ',
+        document: 'Информация',
         website: 'Сайт',
         results: 'Резултати',
       },
