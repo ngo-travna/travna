@@ -145,8 +145,21 @@ const en = {
       lastEventTitle: 'Latest event',
     },
 
-    archive: {
-      title: 'Archive',
+    byYear: {
+      title: 'Events by year',
+      years: 'Years',
+      organizer: 'Organiser',
+      types: {
+        maintenance: 'Maintenance',
+        outdoor: 'Outdoor',
+        competition: 'Competition',
+        education: 'Educational',
+      },
+      links: {
+        document: 'Document',
+        website: 'Website',
+        results: 'Results',
+      },
     },
   },
 

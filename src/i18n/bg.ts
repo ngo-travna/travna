@@ -120,8 +120,21 @@ const bg = {
       title: 'Предстоящо събитие',
       lastEventTitle: 'Последно събитие',
     },
-    archive: {
-      title: 'Архив',
+    byYear: {
+      title: 'Събития по години',
+      years: 'Години',
+      organizer: 'Организатор',
+      types: {
+        maintenance: 'Поддръжка',
+        outdoor: 'На открито',
+        competition: 'Състезание',
+        education: 'Образователно',
+      },
+      links: {
+        document: 'Документ',
+        website: 'Сайт',
+        results: 'Резултати',
+      },
     },
   },
 

@@ -5,7 +5,7 @@ import EventHero from "../../components/events/EventHero.astro";
 import EventActivities from "../../components/events/EventActivities.astro";
 import EventsTabs from "../../components/events/EventsTabs.astro";
 import UpcomingEvent from "../../components/events/UpcomingEvent.astro";
-// import PreviousEvents from "../../components/events/PreviousEvents.astro";
+import PastEvents from "../../components/events/PastEvents.astro";
 import type { Lang } from "../../i18n";
 import { getTranslations } from "../../i18n";
 
@@ -22,7 +22,6 @@ const t = getTranslations(lang);
   <EventsTabs lang={lang} current="events" />
   <EventActivities lang={lang} />
   <UpcomingEvent lang={lang} />
-
-  <!-- <PreviousEvents lang={lang} /> -->
+  <PastEvents lang={lang} />
 
 </MainLayout>

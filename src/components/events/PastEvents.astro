@@ -1,0 +1,257 @@
+---
+import "./events.css";
+import { Signpost, TentTree, Award, Library } from "../../lib/icons";
+import { supabase } from "../../lib/supabase";
+import type { Lang } from "../../i18n";
+import { getTranslations, isEnglish } from "../../i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+
+type EventType = "maintenance" | "outdoor" | "competition" | "education";
+type LinkKind = "document" | "website" | "results";
+
+type PastEventItem = {
+  key: string;
+  time: number;
+  year: number;
+  date: string;
+  title: string;
+  place: string;
+  type: EventType;
+  isOrganizer: boolean;
+  link: { href: string; kind: LinkKind } | null;
+};
+
+type YearGroup = {
+  year: number;
+  items: PastEventItem[];
+};
+
+const TIME_ZONE = "Europe/Sofia";
+const dayMonthParts = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "numeric",
+  timeZone: TIME_ZONE,
+});
+const bgMonths = ["яну", "фев", "мар", "апр", "май", "юни", "юли", "авг", "сеп", "окт", "ное", "дек"];
+const enMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/* "14 юли" / "14 Jul" – day and short month in Bulgarian time */
+function formatDayMonth(date: Date): string {
+  const parts = dayMonthParts.formatToParts(date);
+  const day = Number(parts.find((p) => p.type === "day")?.value ?? 1);
+  const month = Number(parts.find((p) => p.type === "month")?.value ?? 1);
+  return `${day} ${(isEnglish(lang) ? enMonths : bgMonths)[month - 1]}`;
+}
+const yearFormatter = new Intl.DateTimeFormat("en-GB", {
+  year: "numeric",
+  timeZone: TIME_ZONE,
+});
+
+const icons = {
+  maintenance: Signpost,
+  outdoor: TentTree,
+  competition: Award,
+  education: Library,
+};
+
+const knownTypes: EventType[] = ["maintenance", "outdoor", "competition", "education"];
+
+/* Events */
+const { data: events, error: eventsError } = await supabase
+  .from("events")
+  .select(`
+    id,
+    date,
+    type,
+    external_url,
+    event_translations (
+      title,
+      place,
+      language
+    )
+  `)
+  .order("date", { ascending: false });
+
+if (eventsError) {
+  console.error("Error fetching events:", eventsError);
+}
+
+/* PDF documents of all events */
+const { data: documents, error: documentsError } = await supabase
+  .from("event_documents")
+  .select("event_id, file_path");
+
+if (documentsError) {
+  console.error("Error fetching event documents:", documentsError);
+}
+
+const documentUrlByEvent = new Map<string, string>();
+for (const doc of documents ?? []) {
+  documentUrlByEvent.set(
+    doc.event_id,
+    supabase.storage.from("event-documents").getPublicUrl(doc.file_path).data.publicUrl,
+  );
+}
+
+/* The event shown in the card above this list must not be repeated here:
+   the next upcoming event, or the latest past one when nothing is upcoming. */
+const now = Date.now();
+const allEvents = events ?? [];
+const upcoming = allEvents
+  .filter((e) => new Date(e.date).getTime() >= now)
+  .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+const latestPast = allEvents.find((e) => new Date(e.date).getTime() < now);
+const featuredId = (upcoming[0] ?? latestPast)?.id ?? null;
+
+const eventItems: PastEventItem[] = allEvents
+  .filter((e) => e.id !== featuredId)
+  .map((e): PastEventItem | null => {
+    const translation =
+      e.event_translations.find((tr) => tr.language === lang) ??
+      e.event_translations.find((tr) => tr.language === "bg");
+
+    if (!translation) return null;
+
+    const eventDate = new Date(e.date);
+    const documentUrl = documentUrlByEvent.get(e.id);
+    const link = documentUrl
+      ? { href: documentUrl, kind: "document" as LinkKind }
+      : e.external_url
+        ? { href: e.external_url, kind: "website" as LinkKind }
+        : null;
+
+    return {
+      key: `event-${e.id}`,
+      time: eventDate.getTime(),
+      year: Number(yearFormatter.format(eventDate)),
+      date: formatDayMonth(eventDate),
+      title: translation.title,
+      place: translation.place,
+      type: knownTypes.includes(e.type) ? e.type : "outdoor",
+      isOrganizer: e.type === "competition",
+      link,
+    };
+  })
+  .filter((item): item is PastEventItem => item !== null);
+
+/* Competitions organised by the club also belong in this list */
+const { data: competitions, error: competitionsError } = await supabase
+  .from("competitions")
+  .select(`
+    id,
+    date,
+    result_link,
+    role,
+    competition_translations (
+      title,
+      place,
+      language
+    )
+  `)
+  .eq("role", "organizer");
+
+if (competitionsError) {
+  console.error("Error fetching organised competitions:", competitionsError);
+}
+
+const competitionItems: PastEventItem[] = (competitions ?? [])
+  .map((c): PastEventItem | null => {
+    const translation =
+      c.competition_translations.find((tr) => tr.language === lang) ??
+      c.competition_translations.find((tr) => tr.language === "bg");
+
+    if (!translation) return null;
+
+    const competitionDate = new Date(c.date);
+
+    return {
+      key: `competition-${c.id}`,
+      time: competitionDate.getTime(),
+      year: Number(yearFormatter.format(competitionDate)),
+      date: formatDayMonth(competitionDate),
+      title: translation.title,
+      place: translation.place,
+      type: "competition",
+      isOrganizer: true,
+      link: c.result_link ? { href: c.result_link, kind: "results" as LinkKind } : null,
+    };
+  })
+  .filter((item): item is PastEventItem => item !== null);
+
+/* Merge, newest first, grouped by year */
+const items = [...eventItems, ...competitionItems].sort((a, b) => b.time - a.time);
+
+const years: YearGroup[] = [];
+for (const item of items) {
+  const group = years.find((g) => g.year === item.year);
+  if (group) {
+    group.items.push(item);
+  } else {
+    years.push({ year: item.year, items: [item] });
+  }
+}
+---
+
+{years.length > 0 && (
+  <section class="event-section">
+    <div class="container">
+      <h2>{t.events.byYear.title}</h2>
+
+      {years.length > 1 && (
+        <nav class="year-links" aria-label={t.events.byYear.years}>
+          {years.map((group) => (
+            <a href={`#events-year-${group.year}`}>{group.year}</a>
+          ))}
+        </nav>
+      )}
+
+      {years.map((group) => (
+        <section class="year-group" id={`events-year-${group.year}`}>
+          <h3 class="year-heading">{group.year}</h3>
+
+          <div class="past-event-list">
+            {group.items.map((item) => {
+              const Icon = icons[item.type];
+              return (
+                <article class="past-event">
+                  <span class="past-event-date">{item.date}</span>
+
+                  <div class="past-event-main">
+                    <h4>{item.title}</h4>
+                    <p>{item.place}</p>
+                  </div>
+
+                  <div class="past-event-type">
+                    <span class={`type-badge is-${item.type}`}>
+                      <Icon aria-hidden="true" />
+                      {t.events.byYear.types[item.type]}
+                    </span>
+                    {item.isOrganizer && (
+                      <span class="past-event-organizer">{t.events.byYear.organizer}</span>
+                    )}
+                  </div>
+
+                  {item.link && (
+                    <a
+                      class="past-event-link"
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t.events.byYear.links[item.link.kind]} →
+                    </a>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+)}
