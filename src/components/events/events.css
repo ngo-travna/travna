@@ -361,39 +361,49 @@
    ============================================================ */
 
 .events-tabs {
-  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.5rem;
 }
 
 .events-tabs ul {
   display: flex;
-  justify-content: center;
-  gap: 2.5rem;
-  margin-block: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
+  border: 2px solid var(--color-secondary);
+  border-radius: 999px;
+  overflow: hidden;
 }
 
 .events-tabs a {
   display: block;
-  margin-bottom: -1px;
-  padding: 0.75rem 0.25rem;
-  border-bottom: 2px solid transparent;
-  color: var(--color-text-light);
-  font-size: 0.9rem;
+  padding: 0.65rem 2rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
-.events-tabs a:hover,
-.events-tabs a[aria-current="page"] {
-  color: var(--color-heading);
+.events-tabs a:hover {
+  background: var(--color-border);
 }
 
-.events-tabs a[aria-current="page"] {
-  border-bottom-color: var(--color-heading);
+.events-tabs a[aria-current="page"],
+.events-tabs a[aria-current="page"]:hover {
+  background: var(--color-secondary);
+  color: #fefae0;
+}
+
+@media (max-width: 480px) {
+  .events-tabs a {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9rem;
+  }
 }
 
 /* ============================================================
