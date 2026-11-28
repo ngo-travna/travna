@@ -3,7 +3,7 @@ import MainLayout from "../../layouts/MainLayout.astro";
 
 import EventHero from "../../components/events/EventHero.astro";
 import EventActivities from "../../components/events/EventActivities.astro";
-import CompetitionList from "../../components/events/CompetitionList.astro";
+import EventsTabs from "../../components/events/EventsTabs.astro";
 import UpcomingEvent from "../../components/events/UpcomingEvent.astro";
 // import PreviousEvents from "../../components/events/PreviousEvents.astro";
 import type { Lang } from "../../i18n";
@@ -19,9 +19,9 @@ const t = getTranslations(lang);
 >
 
   <EventHero lang={lang} />
+  <EventsTabs lang={lang} current="events" />
   <EventActivities lang={lang} />
   <UpcomingEvent lang={lang} />
-  <CompetitionList lang={lang} />
 
   <!-- <PreviousEvents lang={lang} /> -->
 

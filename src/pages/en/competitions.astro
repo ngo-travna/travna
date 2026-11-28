@@ -1,0 +1,20 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import CompetitionsHero from "../../components/events/CompetitionsHero.astro";
+import EventsTabs from "../../components/events/EventsTabs.astro";
+import CompetitionList from "../../components/events/CompetitionList.astro";
+import type { Lang } from "../../i18n";
+import { getTranslations } from "../../i18n";
+
+const lang: Lang = "en";
+const t = getTranslations(lang);
+---
+
+<MainLayout
+  title={t.competitions.pageTitle}
+  lang={lang}
+>
+  <CompetitionsHero lang={lang} />
+  <EventsTabs lang={lang} current="competitions" />
+  <CompetitionList lang={lang} />
+</MainLayout>

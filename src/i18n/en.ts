@@ -134,11 +134,10 @@ const en = {
       },
     },
 
-    competitions: {
-      title: 'Competitions',
-      description:
-        'TRAVNA Mountain Sports Club was founded by people who share a love for the mountains, sport, and a healthy lifestyle, with a particular focus on mountain running and cycling, triathlon, ski mountaineering, hiking, and outdoor recreation. The association is not focused on the development of professional sport. Members of TRAVNA participate in mountain running, ski mountaineering, and triathlon competitions (swimming, cycling, and running), representing our community. Officially published results from recent years:',
-      results: 'View results →',
+    tabs: {
+      label: 'Events and competitions',
+      events: 'Events',
+      competitions: 'Competitions',
     },
 
     upcoming: {
@@ -149,6 +148,23 @@ const en = {
     archive: {
       title: 'Archive',
     },
+  },
+
+  competitions: {
+    pageTitle: 'Competitions | TRAVNA',
+    hero: {
+      title: 'Competitions',
+      description:
+        'TRAVNA organises and takes part in competitions in mountain running, ski mountaineering and triathlon',
+    },
+    intro:
+      'TRAVNA Mountain Sports Club was founded by people who share a love for the mountains, sport, and a healthy lifestyle, with a particular focus on mountain running and cycling, triathlon, ski mountaineering, hiking, and outdoor recreation. The association is not focused on the development of professional sport. Members of TRAVNA participate in mountain running, ski mountaineering, and triathlon competitions (swimming, cycling, and running), representing our community. Officially published results from recent years:',
+    role: {
+      organizer: 'Organiser',
+      participant: 'Participant',
+    },
+    years: 'Years',
+    empty: 'No competitions added yet.',
   },
 
   trails: {

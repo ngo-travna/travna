@@ -17,6 +17,7 @@ const { data: competitions, error } = await supabase
     date,
     location,
     result_link,
+    role,
     competition_translations (
       title,
       place,
@@ -32,17 +33,23 @@ if (error) {
 
 type CompetitionCard = {
   id: string;
+  year: number;
   title: string;
   place: string;
   date: string;
   result: string;
   resultLink: string;
+  role: "organizer" | "participant";
+};
+
+type YearGroup = {
+  year: number;
+  items: CompetitionCard[];
 };
 
 const dateFormatter = new Intl.DateTimeFormat(isEnglish(lang) ? "en-GB" : "bg-BG", {
   day: "numeric",
   month: "long",
-  year: "numeric",
 });
 
 // Pick the translation matching the current language (fall back to bg if missing)
@@ -54,44 +61,78 @@ const items: CompetitionCard[] = (competitions ?? [])
 
     if (!translation) return null;
 
-    const date = dateFormatter.format(new Date(c.date));
+    const eventDate = new Date(c.date);
 
     return {
       id: c.id,
+      year: eventDate.getFullYear(),
       title: translation.title,
       place: translation.place,
-      date,
+      date: dateFormatter.format(eventDate),
       result: translation.result,
       resultLink: c.result_link,
+      role: c.role === "organizer" ? "organizer" : "participant",
     };
   })
   .filter((item): item is CompetitionCard => item !== null);
+
+// Group by year, newest year first (items are already sorted newest first)
+const years: YearGroup[] = [];
+for (const item of items) {
+  const group = years.find((g) => g.year === item.year);
+  if (group) {
+    group.items.push(item);
+  } else {
+    years.push({ year: item.year, items: [item] });
+  }
+}
 ---
 
 <section class="event-section">
   <div class="container">
     <article class="competitions-hero">
-      <h2>{t.events.competitions.title}</h2>
-      <p>{t.events.competitions.description}</p>
+      <p>{t.competitions.intro}</p>
     </article>
-    
-    
-    <div class="competition-list">
-      {items.map((item) => (
-        <article class="competition-item">
-          <h3>{item.title}</h3>
-          <p>{item.place} · {item.date}</p>
-          {item.resultLink && (
-            <a
-              href={item.resultLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {isEnglish(lang) ? "View" : "Виж"} {item.result} →
-            </a>
-          )}
-        </article>
-      ))}
-    </div>
+
+    {years.length > 1 && (
+      <nav class="year-links" aria-label={t.competitions.years}>
+        {years.map((group) => (
+          <a href={`#year-${group.year}`}>{group.year}</a>
+        ))}
+      </nav>
+    )}
+
+    {years.length === 0 && (
+      <p class="no-upcoming-event">{t.competitions.empty}</p>
+    )}
+
+    {years.map((group) => (
+      <section class="year-group" id={`year-${group.year}`}>
+        <h2 class="year-heading">{group.year}</h2>
+
+        <div class="competition-list">
+          {group.items.map((item) => (
+            <article class="competition-item">
+              <h3>{item.title}</h3>
+              <p class="competition-meta">
+                <span class={`competition-role is-${item.role}`}>
+                  {t.competitions.role[item.role]}
+                </span>
+                <span>{item.place} · {item.date}</span>
+                {item.resultLink && (
+                  <a
+                    href={item.resultLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {isEnglish(lang) ? "View" : "Виж"} {item.result} →
+                  </a>
+                )}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </section>

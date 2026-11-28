@@ -1,0 +1,37 @@
+---
+import "./events.css";
+import type { Lang } from "../../i18n";
+import { getTranslations, isEnglish } from "../../i18n";
+
+interface Props {
+  lang: Lang;
+  current: "events" | "competitions";
+}
+const { lang, current } = Astro.props;
+const t = getTranslations(lang);
+const prefix = isEnglish(lang) ? "/en" : "";
+
+const tabs = [
+  { key: "events", href: `${prefix}/events`, label: t.events.tabs.events },
+  {
+    key: "competitions",
+    href: `${prefix}/competitions`,
+    label: t.events.tabs.competitions,
+  },
+];
+---
+
+<nav class="events-tabs" aria-label={t.events.tabs.label}>
+  <ul class="container">
+    {tabs.map((tab) => (
+      <li>
+        <a
+          href={tab.href}
+          aria-current={tab.key === current ? "page" : undefined}
+        >
+          {tab.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
