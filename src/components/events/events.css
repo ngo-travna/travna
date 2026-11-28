@@ -377,10 +377,10 @@
 
 .events-tabs a {
   display: block;
-  padding: 0.65rem 2rem;
+  padding: 0.75rem 2.25rem;
   background: var(--color-surface);
   color: var(--color-text);
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -400,8 +400,8 @@
 
 @media (max-width: 480px) {
   .events-tabs a {
-    padding: 0.6rem 1.25rem;
-    font-size: 0.9rem;
+    padding: 0.65rem 1.25rem;
+    font-size: 1.05rem;
   }
 }
 
