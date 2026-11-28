@@ -413,19 +413,27 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem 1.5rem;
-  margin-bottom: 3rem;
+  gap: 0.5rem 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .year-links a {
+  padding: 0.1rem 0.15rem;
+  border-bottom: 3px solid transparent;
   color: var(--color-heading);
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
   text-decoration: none;
+  transition: border-color var(--transition-fast);
 }
 
 .year-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  border-bottom-color: var(--color-border);
+}
+
+.year-links a[aria-current] {
+  border-bottom-color: var(--color-secondary);
 }
 
 .year-group {

@@ -121,7 +121,6 @@ const bg = {
       lastEventTitle: 'Последно събитие',
     },
     byYear: {
-      title: 'Събития по години',
       years: 'Години',
       organizer: 'Организатор',
       types: {
@@ -131,10 +130,10 @@ const bg = {
         education: 'Образователно',
       },
       links: {
-        document: 'Информация',
+        document: 'Инфо',
         website: 'Сайт',
         results: 'Резултати',
-        photos: 'Снимки',
+        photos: 'Медия',
       },
     },
   },

@@ -1,5 +1,6 @@
 ---
 import "./events.css";
+import YearLinks from "./YearLinks.astro";
 import { supabase } from "../../lib/supabase";
 import type { Lang } from "../../i18n";
 import { getTranslations, isEnglish } from "../../i18n";
@@ -94,13 +95,11 @@ for (const item of items) {
       <p>{t.competitions.intro}</p>
     </article>
 
-    {years.length > 1 && (
-      <nav class="year-links" aria-label={t.competitions.years}>
-        {years.map((group) => (
-          <a href={`#year-${group.year}`}>{group.year}</a>
-        ))}
-      </nav>
-    )}
+    <YearLinks
+      years={years.map((group) => group.year)}
+      idPrefix="year-"
+      label={t.competitions.years}
+    />
 
     {years.length === 0 && (
       <p class="no-upcoming-event">{t.competitions.empty}</p>

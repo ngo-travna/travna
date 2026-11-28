@@ -1,6 +1,7 @@
 ---
 import "./events.css";
 import { Signpost, TentTree, Award, Library } from "../../lib/icons";
+import YearLinks from "./YearLinks.astro";
 import { supabase } from "../../lib/supabase";
 import type { Lang } from "../../i18n";
 import { getTranslations, isEnglish } from "../../i18n";
@@ -204,15 +205,11 @@ for (const item of items) {
 {years.length > 0 && (
   <section class="event-section events-by-year">
     <div class="container">
-      <h2>{t.events.byYear.title}</h2>
-
-      {years.length > 1 && (
-        <nav class="year-links" aria-label={t.events.byYear.years}>
-          {years.map((group) => (
-            <a href={`#events-year-${group.year}`}>{group.year}</a>
-          ))}
-        </nav>
-      )}
+      <YearLinks
+        years={years.map((group) => group.year)}
+        idPrefix="events-year-"
+        label={t.events.byYear.years}
+      />
 
       {years.map((group) => (
         <section class="year-group" id={`events-year-${group.year}`}>

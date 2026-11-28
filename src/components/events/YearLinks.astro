@@ -1,0 +1,45 @@
+---
+import "./events.css";
+
+interface Props {
+  years: number[];
+  idPrefix: string;
+  label: string;
+}
+const { years, idPrefix, label } = Astro.props;
+---
+
+{years.length > 1 && (
+  <nav class="year-links" aria-label={label}>
+    {years.map((year, index) => (
+      <a
+        href={`#${idPrefix}${year}`}
+        aria-current={index === 0 ? "location" : undefined}
+      >
+        {year}
+      </a>
+    ))}
+  </nav>
+)}
+
+<script>
+  /* The underline marks the year last chosen; the newest year is shown by default. */
+  document.querySelectorAll<HTMLElement>(".year-links").forEach((nav) => {
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("a"));
+
+    const select = (target: HTMLAnchorElement) => {
+      links.forEach((link) => {
+        if (link === target) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    links.forEach((link) => link.addEventListener("click", () => select(link)));
+
+    const fromHash = links.find((link) => link.hash === window.location.hash);
+    if (fromHash) select(fromHash);
+  });
+</script>

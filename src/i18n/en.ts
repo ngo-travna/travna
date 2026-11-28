@@ -146,7 +146,6 @@ const en = {
     },
 
     byYear: {
-      title: 'Events by year',
       years: 'Years',
       organizer: 'Organiser',
       types: {
@@ -156,10 +155,10 @@ const en = {
         education: 'Educational',
       },
       links: {
-        document: 'Information',
+        document: 'Info',
         website: 'Website',
         results: 'Results',
-        photos: 'Photos',
+        photos: 'Media',
       },
     },
   },
