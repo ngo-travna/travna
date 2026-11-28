@@ -3,7 +3,7 @@
 }
 
 .maintenance-card {
-  max-width: 520px;
+  max-width: 640px;
   padding: 2rem;
   border-radius: var(--radius-large);
   background: var(--color-surface);
