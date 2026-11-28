@@ -134,6 +134,7 @@ const bg = {
         document: 'Информация',
         website: 'Сайт',
         results: 'Резултати',
+        photos: 'Снимки',
       },
     },
   },

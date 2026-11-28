@@ -159,6 +159,7 @@ const en = {
         document: 'Information',
         website: 'Website',
         results: 'Results',
+        photos: 'Photos',
       },
     },
   },

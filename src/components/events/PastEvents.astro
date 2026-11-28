@@ -24,6 +24,7 @@ type PastEventItem = {
   type: EventType;
   isOrganizer: boolean;
   link: { href: string; kind: LinkKind } | null;
+  photosUrl: string | null;
 };
 
 type YearGroup = {
@@ -69,6 +70,7 @@ const { data: events, error: eventsError } = await supabase
     date,
     type,
     external_url,
+    photos_url,
     event_translations (
       title,
       place,
@@ -135,6 +137,7 @@ const eventItems: PastEventItem[] = allEvents
       type: knownTypes.includes(e.type) ? e.type : "outdoor",
       isOrganizer: e.type === "competition",
       link,
+      photosUrl: e.photos_url ?? null,
     };
   })
   .filter((item): item is PastEventItem => item !== null);
@@ -179,6 +182,7 @@ const competitionItems: PastEventItem[] = (competitions ?? [])
       type: "competition",
       isOrganizer: true,
       link: c.result_link ? { href: c.result_link, kind: "results" as LinkKind } : null,
+      photosUrl: null,
     };
   })
   .filter((item): item is PastEventItem => item !== null);
@@ -236,15 +240,29 @@ for (const item of items) {
                     )}
                   </div>
 
-                  {item.link && (
-                    <a
-                      class="past-event-link"
-                      href={item.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {t.events.byYear.links[item.link.kind]} →
-                    </a>
+                  {(item.link || item.photosUrl) && (
+                    <div class="past-event-links">
+                      {item.link && (
+                        <a
+                          class="past-event-link"
+                          href={item.link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {t.events.byYear.links[item.link.kind]} →
+                        </a>
+                      )}
+                      {item.photosUrl && (
+                        <a
+                          class="past-event-link"
+                          href={item.photosUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {t.events.byYear.links.photos} →
+                        </a>
+                      )}
+                    </div>
                   )}
                 </article>
               );
