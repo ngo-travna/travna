@@ -20,7 +20,7 @@ const en = {
     instagram: 'Instagram',
     facebook: 'Facebook',
     balkanatry: 'Balkana-TRY',
-    donateText: 'We connect the trails with you.',
+    donateText: 'We connect the trails together.',
     donateLink: 'Donate by bank transfer →',
   },
 

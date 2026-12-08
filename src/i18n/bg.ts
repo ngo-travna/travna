@@ -19,7 +19,7 @@ const bg = {
     instagram: 'Инстаграм',
     facebook: 'Фейсбук',
     balkanatry: 'Балкана-ТРАЙ',
-    donateText: 'Свързваме пътеките с Вас.',
+    donateText: 'Свързваме пътеките заедно.',
     donateLink: 'Дарение по банкова сметка →',
   },
   siteName: 'ТРЪВНА',
