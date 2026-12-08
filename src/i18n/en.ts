@@ -44,7 +44,7 @@ const en = {
     reason: 'Donation',
     copy: 'Copy',
     copied: 'Copied',
-    thanks: 'Thank you for your support!',
+    thanks: 'Thank you for being with us!',
   },
 
 
