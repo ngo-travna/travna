@@ -40,7 +40,7 @@ type CompetitionCard = {
   date: string;
   result: string;
   resultLink: string;
-  role: "organizer" | "participant";
+  role: "organizer" | "participant" | "podium";
 };
 
 type YearGroup = {
@@ -72,7 +72,10 @@ const items: CompetitionCard[] = (competitions ?? [])
       date: dateFormatter.format(eventDate),
       result: translation.result,
       resultLink: c.result_link,
-      role: c.role === "organizer" ? "organizer" : "participant",
+      role:
+        c.role === "organizer" || c.role === "podium"
+          ? c.role
+          : "participant",
     };
   })
   .filter((item): item is CompetitionCard => item !== null);

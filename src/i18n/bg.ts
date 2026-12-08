@@ -174,6 +174,7 @@ const bg = {
     role: {
       organizer: 'Организатор',
       participant: 'Участие',
+      podium: 'Подиум',
     },
     years: 'Години',
     empty: 'Все още няма добавени състезания.',

@@ -199,6 +199,7 @@ const en = {
     role: {
       organizer: 'Organiser',
       participant: 'Participant',
+      podium: 'Podium',
     },
     years: 'Years',
     empty: 'No competitions added yet.',

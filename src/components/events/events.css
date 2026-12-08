@@ -470,6 +470,12 @@
   color: #fefae0;
 }
 
+.competition-role.is-podium {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #283618;
+}
+
 /* "Състезания" / "Competitions" are long single words: keep them on one line on phones */
 .competitions-page-hero h1 {
   font-size: clamp(2rem, 9vw, 4rem);
