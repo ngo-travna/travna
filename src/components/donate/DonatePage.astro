@@ -1,0 +1,69 @@
+---
+import "./donate.css";
+import { HeartHandshake } from "../../lib/icons";
+import type { Lang } from "../../i18n";
+import { getTranslations } from "../../i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = getTranslations(lang).donate;
+---
+
+<section class="donate-hero">
+  <div class="container">
+    <HeartHandshake class="hero-icon" />
+    <h1>{t.title}</h1>
+  </div>
+</section>
+
+<section class="donate-section">
+  <div class="container">
+    <div class="donate-content">
+      <p class="donate-intro">{t.intro}</p>
+
+      <dl class="donate-card">
+        <div class="donate-row">
+          <dt>{t.labels.recipient}</dt>
+          <dd>{t.recipient}</dd>
+          <button type="button" class="donate-copy" data-copy={t.recipient} data-label={t.copy} data-done={t.copied}>{t.copy}</button>
+        </div>
+        <div class="donate-row">
+          <dt>{t.labels.iban}</dt>
+          <dd class="donate-iban">{t.iban}</dd>
+          <button type="button" class="donate-copy" data-copy={t.iban.replace(/\s/g, "")} data-label={t.copy} data-done={t.copied}>{t.copy}</button>
+        </div>
+        <div class="donate-row">
+          <dt>{t.labels.bank}</dt>
+          <dd>{t.bank}</dd>
+        </div>
+        <div class="donate-row">
+          <dt>{t.labels.reason}</dt>
+          <dd>{t.reason}</dd>
+          <button type="button" class="donate-copy" data-copy={t.reason} data-label={t.copy} data-done={t.copied}>{t.copy}</button>
+        </div>
+      </dl>
+
+      <p class="donate-thanks">{t.thanks}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".donate-copy").forEach((button) => {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+        button.textContent = button.dataset.done ?? "";
+        button.classList.add("is-done");
+        setTimeout(() => {
+          button.textContent = button.dataset.label ?? "";
+          button.classList.remove("is-done");
+        }, 2000);
+      } catch {
+        /* clipboard unavailable: the text stays selectable on the page */
+      }
+    });
+  });
+</script>

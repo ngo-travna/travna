@@ -20,9 +20,33 @@ const en = {
     instagram: 'Instagram',
     facebook: 'Facebook',
     balkanatry: 'Balkana-TRY',
+    donateText: 'We connect the trails with you.',
+    donateLink: 'Donate by bank transfer →',
   },
 
   siteName: 'TRAVNA',
+
+  donate: {
+    pageTitle: 'Donate | TRAVNA',
+    nav: 'Donate',
+    title: 'Support us',
+    intro:
+      'With a donation, you support the clearing and maintenance of trails in the Tryavna Balkan and the Central Balkan Mountains. You support the activities and events we organise along them. TRAVNA is a public-benefit association and does not distribute profit.',
+    labels: {
+      recipient: 'Recipient',
+      iban: 'IBAN',
+      bank: 'Bank',
+      reason: 'Payment reference',
+    },
+    recipient: 'MOUNTAIN SPORTS CLUB TRAVNA',
+    iban: 'BG54 UBBS 8002 1488 5411 10',
+    bank: 'United Bulgarian Bank',
+    reason: 'Donation',
+    copy: 'Copy',
+    copied: 'Copied',
+    thanks: 'Thank you for your support!',
+  },
+
 
   home: {
     pageTitle: 'Home | TRAVNA',

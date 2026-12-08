@@ -1,0 +1,106 @@
+.donate-hero {
+  padding: 2rem 0 1rem;
+}
+
+.donate-hero h1 {
+  text-align: center;
+  /* "ПОДКРЕПЕТЕ" is one long word: keep it inside the screen on phones */
+  font-size: clamp(1.9rem, 8.5vw, 4rem);
+}
+
+.donate-section {
+  padding: 1rem 0 3rem;
+}
+
+.donate-content {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.donate-intro {
+  max-width: none;
+  margin: 0 0 1.75rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.donate-card {
+  margin: 0;
+  padding: 0.25rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+.donate-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.donate-row:last-child {
+  border-bottom: 0;
+}
+
+.donate-row dt {
+  flex: 0 0 8rem;
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+}
+
+.donate-row dd {
+  flex: 1;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.donate-iban {
+  letter-spacing: 0.04em;
+}
+
+.donate-copy {
+  flex-shrink: 0;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.donate-copy:hover {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.donate-copy.is-done {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: #fefae0;
+}
+
+.donate-thanks {
+  max-width: none;
+  margin: 1.25rem 0 0;
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+@media (max-width: 520px) {
+  .donate-row {
+    flex-wrap: wrap;
+  }
+
+  .donate-row dt {
+    flex-basis: 100%;
+  }
+}

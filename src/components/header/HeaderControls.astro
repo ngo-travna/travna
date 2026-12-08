@@ -1,5 +1,6 @@
 ---
 import type { Lang } from "../../i18n";
+import { getTranslations } from "../../i18n";
 import SunIcon from '../../assets/icons/sun.svg';
 import MoonIcon from '../../assets/icons/moon.svg';
 import MenuIcon from '../../assets/icons/menu.svg';
@@ -10,9 +11,12 @@ interface Props {
 }
 const { lang } = Astro.props;
 const isEnglish = lang === "en";
+const t = getTranslations(lang);
 ---
 
 <div class="header-controls">
+
+  <a href={isEnglish ? "/en/donate" : "/donate"} class="donate-pill donate-pill-header">{t.donate.nav}</a>
 
   <nav class="language-switch" aria-label="Language">
     

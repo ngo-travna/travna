@@ -1,0 +1,16 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import DonatePage from "../components/donate/DonatePage.astro";
+import type { Lang } from "../i18n";
+import { getTranslations } from "../i18n";
+
+const lang: Lang = "bg";
+const t = getTranslations(lang);
+---
+
+<MainLayout
+  title={t.donate.pageTitle}
+  lang={lang}
+>
+  <DonatePage lang={lang} />
+</MainLayout>

@@ -285,3 +285,60 @@ html[data-theme='dark'] .nav-list .nav-icon-link:hover {
 .menu-button.is-open .close-icon {
   display: flex;
 }
+
+/* ============================================================
+   Donate pill
+   ============================================================ */
+
+.donate-pill,
+.main-nav .donate-pill,
+.nav-list .donate-pill {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  color: #fefae0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition-fast);
+}
+
+.donate-pill:hover,
+.main-nav .donate-pill:hover,
+.nav-list .donate-pill:hover {
+  background: color-mix(in srgb, var(--color-secondary) 82%, black);
+  color: #fefae0;
+}
+
+.nav-list .donate-pill::after {
+  display: none;
+}
+
+/* Desktop: pill sits with the controls; mobile: it is the last menu item */
+.nav-donate-item {
+  display: none;
+}
+
+.donate-pill-header {
+  margin-right: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .donate-pill-header {
+    display: none;
+  }
+
+  .nav-donate-item {
+    display: block;
+  }
+
+  .main-nav .donate-pill,
+  .nav-list .donate-pill {
+    font-size: 0.9rem;
+    padding: 0.4rem 1.2rem;
+  }
+}

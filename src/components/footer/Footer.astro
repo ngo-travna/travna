@@ -48,6 +48,11 @@ const t = getTranslations(lang);
 
   <hr class="footer-divider" />
 
+  <p class="footer-donate">
+    {t.footer.donateText}
+    <a href={lang === "en" ? "/en/donate" : "/donate"}>{t.footer.donateLink}</a>
+  </p>
+
   <p class="footer-license">
     {t.footer.copyright}
     <a

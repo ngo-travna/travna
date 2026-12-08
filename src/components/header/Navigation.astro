@@ -2,6 +2,7 @@
 import { getNavigation } from "../../lib/navigation";
 import RunnerIcon from "../../assets/icons/runner.svg";
 import type { Lang } from "../../i18n";
+import { getTranslations } from "../../i18n";
 
 interface Props {
   lang: Lang;
@@ -9,6 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 
 const navigation = getNavigation(lang === "en");
+const t = getTranslations(lang);
 ---
 
 <nav id="main-navigation" class="main-nav">
@@ -32,5 +34,8 @@ const navigation = getNavigation(lang === "en");
         )}
       </li>
     ))}
+    <li class="nav-donate-item">
+      <a href={lang === "en" ? "/en/donate" : "/donate"} class="donate-pill">{t.donate.nav}</a>
+    </li>
   </ul>
 </nav>
