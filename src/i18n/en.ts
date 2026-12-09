@@ -31,7 +31,7 @@ const en = {
     nav: 'Donate',
     title: 'Support us',
     intro:
-      'With a donation, you support the clearing and maintenance of trails in the Tryavna Balkan and the Central Balkan Mountains. You support the activities and events we organise along them. TRAVNA is a public-benefit association and does not distribute profit.',
+      'With a donation, you support the clearing and maintenance of trails in the Tryavna Balkan and the Central Balkan Mountains. You support the activities and events we organise along them. TRAVNA is a non-profit association established to carry out public-benefit activities. It does not operate for private gain and does not distribute profit.',
     labels: {
       recipient: 'Recipient',
       iban: 'IBAN',
