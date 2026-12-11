@@ -9,6 +9,7 @@ export {
   MapPin,
   MapPlus,
   Users,
+  Activity,
   Handshake,
   HeartHandshake,
   Map,
