@@ -245,3 +245,30 @@
     border-radius: var(--radius-small);
   }
 }
+
+.tour-results {
+  margin: 3rem 0;
+  text-align: center;
+}
+
+.tour-results h2 {
+  font-size: clamp(1.5rem, 4.5vw, 2.25rem);
+  line-height: 1.25;
+}
+
+.tour-results-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.5rem;
+  border: 2px solid var(--color-secondary);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.tour-results-link:hover,
+.tour-results-link:focus-visible {
+  background: var(--color-secondary);
+  color: var(--color-background);
+}

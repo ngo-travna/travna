@@ -20,9 +20,9 @@ const photos = [
 ];
 
 const profiles = [
+  { src: getTryavnaTourImageUrl("track-profile-51K.png"), title: t.tryavnaTour.profiles.title51, alt: t.tryavnaTour.profiles.km51 },
   { src: getTryavnaTourImageUrl("track-profile-21K.png"), title: t.tryavnaTour.profiles.title21, alt: t.tryavnaTour.profiles.km21 },
   { src: getTryavnaTourImageUrl("track-profile-11K.png"), title: t.tryavnaTour.profiles.title11, alt: t.tryavnaTour.profiles.km11 },
-  { src: getTryavnaTourImageUrl("track-profile-51K.png"), title: t.tryavnaTour.profiles.title51, alt: t.tryavnaTour.profiles.km51 },
 ];
 
 const events = [
@@ -96,6 +96,12 @@ const events = [
         </button>
       </div>
       {index === 0 && <p class="tour-note">{t.tryavnaTour.profiles.note}</p>}
+      {profile.src.includes("11K") && (
+        <section class="tour-results">
+          <h2>{t.tryavnaTour.results.title}</h2>
+          <a class="tour-results-link" href={t.tryavnaTour.results.url} target="_blank" rel="noopener noreferrer">{t.tryavnaTour.results.link} →</a>
+        </section>
+      )}
       </>
     ))}
   </div>
