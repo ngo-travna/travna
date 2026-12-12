@@ -61,6 +61,10 @@ const icons = {
   education: Library,
 };
 
+/* The Tryavna Tour links to its own page (matched by title). */
+const tourUrl = isEnglish(lang) ? "/en/tryavna-tour" : "/tryavna-tour";
+const isTour = (title: string) => /обиколката на трявна|tryavna tour/i.test(title);
+
 const knownTypes: EventType[] = ["maintenance", "outdoor", "competition", "education"];
 
 /* Events */
@@ -223,7 +227,7 @@ for (const item of items) {
                   <span class="past-event-date">{item.date}</span>
 
                   <div class="past-event-main">
-                    <h4>{item.title}</h4>
+                    <h4>{isTour(item.title) ? <a href={tourUrl} class="event-title-link">{item.title}</a> : item.title}</h4>
                     <p>{item.place}</p>
                   </div>
 

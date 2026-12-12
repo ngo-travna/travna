@@ -199,13 +199,16 @@
   font-size: 2rem;
 }
 
-.event-content h3 .event-title-link {
+.event-content h3 .event-title-link,
+.past-event-main h4 .event-title-link {
   color: inherit;
   text-decoration: none;
 }
 
 .event-content h3 .event-title-link:hover,
-.event-content h3 .event-title-link:focus-visible {
+.event-content h3 .event-title-link:focus-visible,
+.past-event-main h4 .event-title-link:hover,
+.past-event-main h4 .event-title-link:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

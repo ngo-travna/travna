@@ -93,7 +93,7 @@ if (event) {
 const linkUrl = documentUrl ?? event?.external_url ?? null;
 
 /* The Tryavna Tour event links to its own page (matched by title). */
-const isTryavnaTour = isUpcoming && /обиколката на трявна|tryavna tour/i.test(translation?.title ?? "");
+const isTryavnaTour = /обиколката на трявна|tryavna tour/i.test(translation?.title ?? "");
 const tourUrl = isEnglish(lang) ? "/en/tryavna-tour" : "/tryavna-tour";
 
 /* Event date */
