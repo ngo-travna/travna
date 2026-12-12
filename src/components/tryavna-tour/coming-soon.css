@@ -180,6 +180,22 @@
   letter-spacing: 0.1rem;
 }
 
+.tour-poster {
+  margin-top: 4rem;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.tour-poster figure {
+  margin: 0 0 1.5rem;
+}
+
+.tour-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .tour-event {
   margin-top: 2.5rem;
 }

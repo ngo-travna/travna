@@ -127,6 +127,21 @@ const events = [
     ))}
   </div>
 
+  <div class="container tour-poster">
+    <figure>
+      <Image
+        src={getTryavnaTourImageUrl("poster-2027.jpg")}
+        alt={t.tryavnaTour.poster.alt}
+        width={2400}
+        height={1260}
+        widths={[640, 1200, 1800, 2400]}
+        sizes="(max-width: 1100px) 100vw, 1100px"
+        loading="lazy"
+      />
+    </figure>
+    <a class="tour-results-link" href={t.tryavnaTour.poster.url} target="_blank" rel="noopener noreferrer">{t.tryavnaTour.poster.link} →</a>
+  </div>
+
   <dialog class="profile-dialog" aria-label={t.tryavnaTour.profiles.open}>
     <button type="button" class="profile-close" aria-label={t.tryavnaTour.profiles.close}>×</button>
     <img class="profile-full" src="" alt="" />

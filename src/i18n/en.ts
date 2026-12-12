@@ -302,6 +302,11 @@ const en = {
       link: 'View the results',
       url: 'https://www.race-tracking.com/tryavna2026/race.php?race_id=530',
     },
+    poster: {
+      alt: 'Poster: Tryavna Tour, 18 September 2027, Tryavna – distances 51K, 21K and 11K',
+      link: 'The event on tracksport.live',
+      url: 'https://tracksport.live/e/obikolkata-na-triavna-2027',
+    },
     family: {
       title: 'Family Tryavna Tour',
       date: { value: '19 September 2027', label: 'Date' },

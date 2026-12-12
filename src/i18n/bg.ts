@@ -268,6 +268,11 @@ const bg = {
       link: 'Виж резултатите',
       url: 'https://www.race-tracking.com/tryavna2026/race.php?race_id=530',
     },
+    poster: {
+      alt: 'Плакат: Обиколката на Трявна, 18 септември 2027, Трявна – дистанции 51К, 21К и 11К',
+      link: 'Събитието в tracksport.live',
+      url: 'https://tracksport.live/e/obikolkata-na-triavna-2027',
+    },
     family: {
       title: 'Семейна обиколка на Трявна',
       date: { value: '19.09.2027 г.', label: 'Дата' },
