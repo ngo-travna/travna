@@ -304,7 +304,7 @@ const en = {
     },
     family: {
       title: 'Family Tryavna Tour',
-      date: 'Date: 19 September 2027',
+      date: { value: '19 September 2027', label: 'Date' },
       duathlon: {
         title: 'Duathlon for children and parents',
         subtitle: '1K running and 6K cycling',

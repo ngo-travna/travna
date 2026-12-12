@@ -74,7 +74,7 @@ const events = [
   </div>
 
   <div class="container tour-profiles">
-    {profiles.map((profile, index) => (
+    {profiles.map((profile) => (
       <>
       <div class="tour-profile">
         <h3>{profile.title}</h3>
@@ -95,12 +95,15 @@ const events = [
           />
         </button>
       </div>
-      {index === 0 && <p class="tour-note">{t.tryavnaTour.profiles.note}</p>}
+      <p class="tour-note">{t.tryavnaTour.profiles.note}</p>
       {profile.src.includes("11K") && (
+        <>
         <section class="tour-results">
           <h2>{t.tryavnaTour.results.title}</h2>
           <a class="tour-results-link" href={t.tryavnaTour.results.url} target="_blank" rel="noopener noreferrer">{t.tryavnaTour.results.link} →</a>
         </section>
+        <hr class="tour-divider" />
+        </>
       )}
       </>
     ))}
@@ -109,7 +112,12 @@ const events = [
   <div class="container tour-family">
     <FamilyRunnersIcon class="family-icon" aria-hidden="true" focusable="false" />
     <h2>{t.tryavnaTour.family.title}</h2>
-    <p class="tour-subheading">{t.tryavnaTour.family.date}</p>
+    <ul class="tour-facts">
+      <li>
+        <strong>{t.tryavnaTour.family.date.value}</strong>
+        <span>{t.tryavnaTour.family.date.label}</span>
+      </li>
+    </ul>
     {events.map((event) => (
       <article class="tour-event">
         <h3>{event.title}</h3>
