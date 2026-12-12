@@ -199,6 +199,17 @@
   font-size: 2rem;
 }
 
+.event-content h3 .event-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.event-content h3 .event-title-link:hover,
+.event-content h3 .event-title-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .event-location {
   color: var(--color-text-light);
   font-weight: 600;

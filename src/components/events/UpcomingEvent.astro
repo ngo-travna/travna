@@ -92,6 +92,10 @@ if (event) {
 /* The PDF link wins; otherwise fall back to the event's external website. */
 const linkUrl = documentUrl ?? event?.external_url ?? null;
 
+/* The Tryavna Tour event links to its own page (matched by title). */
+const isTryavnaTour = isUpcoming && /обиколката на трявна|tryavna tour/i.test(translation?.title ?? "");
+const tourUrl = isEnglish(lang) ? "/en/tryavna-tour" : "/tryavna-tour";
+
 /* Event date */
 const eventDate = event ? new Date(event.date) : null;
 
@@ -122,7 +126,9 @@ const year = eventDate?.getFullYear();
         </div>
 
         <div class="event-content">
-          <h3>{translation.title}</h3>
+          <h3>
+            {isTryavnaTour ? <a href={tourUrl} class="event-title-link">{translation.title}</a> : translation.title}
+          </h3>
 
           <p class="event-location">
             <MapPin />
