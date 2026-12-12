@@ -265,14 +265,14 @@ const en = {
       title: 'Tryavna Tour',
     },
     intro: {
-      title: 'Two disciplines, two distances, one event',
+      title: 'Three distances, two disciplines, one event',
       facts: [
-        { value: '18–19 September', label: '2027' },
-        { value: '21 or 51 km', label: 'Distances' },
+        { value: '18 September 2027', label: 'Date' },
+        { value: '11K, 21K, 51K', label: 'Distances' },
         { value: '1,488 m', label: 'Highest point' },
       ],
       paragraphs: [
-        'Tryavna Tour 2027 is a mountain sports event in which participants choose a discipline, running or cycling, and a distance, 21 or 51 kilometres. It will take place on 18 and 19 September 2027.',
+        'Tryavna Tour 2027 is a mountain sports event in which participants choose a discipline, running or cycling, and a distance, 11, 21 or 51 kilometres. It will take place on 18 September 2027.',
         'Both routes start and finish in Tryavna and loop around the town through the surrounding villages and ridges of the Balkan Mountains. The 21 km route climbs more than 600 metres, while the 51 km route climbs almost 2,000 metres and reaches nearly 1,500 metres above sea level.',
       ],
       landmarksLead:
@@ -287,8 +287,10 @@ const en = {
       ],
     },
     profiles: {
+      km11: 'Map and elevation profile of the 11K route',
       km21: 'Map and elevation profile of the 21K route',
       km51: 'Map and elevation profile of the 51K route',
+      title11: 'Tryavna Tour 11K – track profile',
       title21: 'Tryavna Tour 21K – track profile',
       title51: 'Tryavna Tour 51K – track profile',
       note: 'The images are indicative. The exact routes will be uploaded before the event.',
@@ -297,6 +299,7 @@ const en = {
     },
     family: {
       title: 'Family Tryavna Tour',
+      date: 'Date: 19 September 2027',
       duathlon: {
         title: 'Duathlon for children and parents',
         subtitle: '1K running and 6K cycling',

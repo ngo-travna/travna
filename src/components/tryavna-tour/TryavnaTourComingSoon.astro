@@ -21,6 +21,7 @@ const photos = [
 
 const profiles = [
   { src: getTryavnaTourImageUrl("track-profile-21K.png"), title: t.tryavnaTour.profiles.title21, alt: t.tryavnaTour.profiles.km21 },
+  { src: getTryavnaTourImageUrl("track-profile-11K.png"), title: t.tryavnaTour.profiles.title11, alt: t.tryavnaTour.profiles.km11 },
   { src: getTryavnaTourImageUrl("track-profile-51K.png"), title: t.tryavnaTour.profiles.title51, alt: t.tryavnaTour.profiles.km51 },
 ];
 
@@ -102,6 +103,7 @@ const events = [
   <div class="container tour-family">
     <FamilyRunnersIcon class="family-icon" aria-hidden="true" focusable="false" />
     <h2>{t.tryavnaTour.family.title}</h2>
+    <p class="tour-subheading">{t.tryavnaTour.family.date}</p>
     {events.map((event) => (
       <article class="tour-event">
         <h3>{event.title}</h3>
