@@ -85,7 +85,7 @@
 
 .tour-coming-soon .tour-note {
   max-width: none;
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
   font-size: 1rem;
   font-style: italic;
   color: var(--color-text-light);
