@@ -13,7 +13,7 @@ const en = {
     contact: 'Contact',
     copyright: '© 2026 TRAVNA · Content licensed under',
     organisation: 'Mountain Sports Club',
-    location: 'Tryavna, Bulgaria',
+    location: 'Tryavna town, Bulgaria',
     pss: 'Mountain Rescue Service',
     forecast: 'Weather forecast',
     park: 'Central Balkan National Park',
@@ -46,7 +46,6 @@ const en = {
     copied: 'Copied',
     thanks: 'Thank you for being with us!',
   },
-
 
   home: {
     pageTitle: 'Home | TRAVNA',
