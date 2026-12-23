@@ -1,4 +1,5 @@
 import { loadGpx } from '../lib/gpx';
+import { addTopoSwitch } from './map-topo';
 
 // maplibre-gl (~1.4MB uncompressed with its worker) is dynamically imported
 // so it's only downloaded once initTrailMap() actually runs, not bundled
@@ -34,6 +35,9 @@ export async function initTrailMap() {
     zoom: 11,
   });
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
+  if (container.dataset.topoLabels) {
+    addTopoSwitch(map, container, JSON.parse(container.dataset.topoLabels));
+  }
   loadGpx(gpx)
     .then((geojson) => {
       // The map's own 'load' event may already have fired by the time the

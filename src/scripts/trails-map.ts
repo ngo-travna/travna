@@ -1,3 +1,5 @@
+import { addTopoSwitch } from './map-topo';
+
 interface MapTrail {
   slug: string;
   title: string;
@@ -44,6 +46,9 @@ export async function initTrailsMap() {
     zoom: 10,
   });
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
+  if (container.dataset.topoLabels) {
+    addTopoSwitch(map, container, JSON.parse(container.dataset.topoLabels));
+  }
 
   const overview = await overviewPromise.catch((err) => {
     console.error(err);

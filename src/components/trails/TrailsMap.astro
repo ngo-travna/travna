@@ -1,13 +1,15 @@
 ---
 import "./trails-map.css";
+import "../../styles/map-switch.css";
 
 interface Props {
   trails: { slug: string; title: string }[];
   prefix: string;
   label: string;
+  topoLabels: Record<string, string>;
 }
 
-const { trails, prefix, label } = Astro.props;
+const { trails, prefix, label, topoLabels } = Astro.props;
 ---
 
 {trails.length > 0 && (
@@ -20,6 +22,7 @@ const { trails, prefix, label } = Astro.props;
         aria-busy="true"
         data-trails={JSON.stringify(trails)}
         data-prefix={prefix}
+        data-topo-labels={JSON.stringify(topoLabels)}
       ></div>
     </div>
   </section>

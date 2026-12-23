@@ -228,6 +228,12 @@ const en = {
     },
 
     overviewMap: 'Map of all trails',
+    mapSwitch: {
+      group: 'Map type',
+      map: 'Map',
+      topo: 'Topo',
+      credit: 'Topographic map',
+    },
     map: {
       title: 'Trail map',
     },

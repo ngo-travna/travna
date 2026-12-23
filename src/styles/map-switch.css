@@ -1,0 +1,50 @@
+/* "Map / Topo" switch and BGMountains credit, shared by the trail map and the overview map */
+.map-switch {
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.map-switch button {
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  background: #ffffff;
+  color: #283618;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-switch button + button {
+  border-left: 1px solid #e6dfc5;
+}
+
+.map-switch button[aria-pressed="true"] {
+  background: #a35d20;
+  color: #ffffff;
+}
+
+.map-switch button:focus-visible {
+  outline: 2px solid #283618;
+  outline-offset: -2px;
+}
+
+.map-topo-credit {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0.2rem 0.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: #283618;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.map-topo-credit a {
+  color: #283618;
+  text-decoration: underline;
+}

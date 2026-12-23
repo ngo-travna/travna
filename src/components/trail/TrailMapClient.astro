@@ -1,14 +1,16 @@
 ---
 interface Props {
   gpx: string;
+  topoLabels: Record<string, string>;
 }
 
-const { gpx } = Astro.props;
+const { gpx, topoLabels } = Astro.props;
 ---
 
 <div
   id="trail-map"
   data-gpx={gpx}
+  data-topo-labels={JSON.stringify(topoLabels)}
 ></div>
 
 <script>

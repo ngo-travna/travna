@@ -1,5 +1,6 @@
 ---
 import "./trail-map.css";
+import "../../styles/map-switch.css";
 import TrailMapClient from "./TrailMapClient.astro";
 import type { Trail } from "../../types/trail";
 import type { Lang } from "../../i18n";
@@ -16,6 +17,6 @@ const t = getTranslations(lang);
 <section class="trail-map">
   <div class="container">
     <h2>{t.trails.map.title}</h2>
-    <TrailMapClient gpx={trail.gpx} />
+    <TrailMapClient gpx={trail.gpx} topoLabels={t.trails.mapSwitch} />
   </div>
 </section>
