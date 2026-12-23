@@ -25,16 +25,26 @@ export default defineConfig({
         // MapLibre loads the map style, glyphs and tiles from OpenFreeMap, and the
         // optional topographic tiles from BGMountains (bgmtile.kade.si);
         // the trail page fetches its GPX file from Supabase Storage
-        "connect-src 'self' https://tiles.openfreemap.org https://bgmtile.kade.si https://zxnrevcjthhzeczrkhtf.supabase.co",
+        // Cloudflare Web Analytics sends its measurements to cloudflareinsights.com
+        "connect-src 'self' https://tiles.openfreemap.org https://bgmtile.kade.si https://zxnrevcjthhzeczrkhtf.supabase.co https://cloudflareinsights.com",
         "worker-src 'self' blob:",
         "child-src 'self' blob:",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
+      // Cloudflare Web Analytics script, added to every page by Cloudflare Pages
+      scriptDirective: {
+        resources: ["'self'", 'https://static.cloudflareinsights.com'],
+      },
     },
   },
   vite: {
+    build: {
+      // Keep font files as separate files: a small font inlined into the CSS as
+      // a data: URL would be blocked by "font-src 'self'".
+      assetsInlineLimit: (filePath) => (/\.(woff2?|ttf|otf)$/.test(filePath) ? false : undefined),
+    },
     optimizeDeps: {
       exclude: ['maplibre-gl'],
     },
