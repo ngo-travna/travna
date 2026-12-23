@@ -1,0 +1,54 @@
+.not-found {
+  padding: 3rem 0 4rem;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(1.9rem, 7vw, 3.5rem);
+}
+
+.not-found-text {
+  max-width: 34rem;
+  margin: 1rem auto 2rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.not-found-button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.not-found-button:hover,
+.not-found-button:focus-visible {
+  background: var(--color-primary);
+}
+
+.not-found-link {
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+.not-found-en {
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+}
+
+.not-found-en a {
+  color: inherit;
+}

@@ -1,0 +1,25 @@
+---
+import "./not-found.css";
+import { Compass } from "../../lib/icons";
+import { getTranslations } from "../../i18n";
+
+// Cloudflare Pages serves this page (with status 404) for every unknown URL,
+// so it shows Bulgarian first and a short English line below.
+const bg = getTranslations("bg").notFound;
+const en = getTranslations("en").notFound;
+---
+
+<section class="not-found">
+  <div class="container">
+    <Compass class="hero-icon" />
+    <h1>{bg.title}</h1>
+    <p class="not-found-text">{bg.text}</p>
+    <div class="not-found-links">
+      <a class="not-found-button" href="/">{bg.home}</a>
+      <a class="not-found-link" href="/trails/">{bg.trails}</a>
+    </div>
+    <p class="not-found-en" lang="en">
+      {en.title}. <a href="/en/">{en.home}</a>
+    </p>
+  </div>
+</section>

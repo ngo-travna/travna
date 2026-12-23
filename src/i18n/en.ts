@@ -26,6 +26,13 @@ const en = {
 
   siteName: 'TRAVNA',
 
+  notFound: {
+    pageTitle: 'Page not found',
+    title: 'Page not found',
+    text: 'The page you are looking for does not exist or has moved.',
+    home: 'Go to the home page',
+    trails: 'Explore the trails',
+  },
   donate: {
     pageTitle: 'Donate | TRAVNA',
     nav: 'Donate',
