@@ -44,21 +44,27 @@ const galleryImages = await Promise.all(
   <div class="container">
     <h2>{t.trails.gallery.title}</h2>
     <div class="gallery-grid">
-      {galleryImages.map((image) => (
+      {galleryImages.map((image, index) => (
         <div class="gallery-image-wrap">
-          <Image
-            src={image.url}
-            alt={image.alt}
-            width={1280}
-            height={720}
-            fit="inside"
-            loading="lazy"
-            class="gallery-image"
-            data-full-src={image.fullSrc}
-          />
+          <button
+            type="button"
+            class="gallery-open"
+            aria-label={`${t.trails.gallery.open} ${index + 1}: ${image.alt}`}
+          >
+            <Image
+              src={image.url}
+              alt={image.alt}
+              width={1280}
+              height={720}
+              fit="inside"
+              loading="lazy"
+              class="gallery-image"
+              data-full-src={image.fullSrc}
+            />
+          </button>
         </div>
       ))}
     </div>
-    <TrailGalleryClient />
+    <TrailGalleryClient lang={lang} />
   </div>
 </section>

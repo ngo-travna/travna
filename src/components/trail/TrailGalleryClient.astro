@@ -1,9 +1,32 @@
-<div id="gallery-lightbox" class="lightbox hidden">
-  <button class="lightbox-close">✕</button>
-  <button class="lightbox-prev">❮</button>
-  <img class="lightbox-image" alt="Image of the trail" />
-  <button class="lightbox-next">❯</button>
+---
+import type { Lang } from "../../i18n";
+import { getTranslations } from "../../i18n";
 
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<!-- The large image itself is created by gallery.ts when the viewer opens,
+     so the page never contains an <img> without a src. -->
+<div
+  id="gallery-lightbox"
+  class="lightbox hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.trails.gallery.dialog}
+>
+  <button type="button" class="lightbox-close" aria-label={t.trails.gallery.close}>
+    <span aria-hidden="true">✕</span>
+  </button>
+  <button type="button" class="lightbox-prev" aria-label={t.trails.gallery.prev}>
+    <span aria-hidden="true">❮</span>
+  </button>
+  <button type="button" class="lightbox-next" aria-label={t.trails.gallery.next}>
+    <span aria-hidden="true">❯</span>
+  </button>
 </div>
 <script>
   import { initGallery } from "../../scripts/gallery";

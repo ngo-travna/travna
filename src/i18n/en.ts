@@ -4,6 +4,7 @@ const en = {
     mission: 'Mission',
     trails: 'Trails',
     events: 'Events',
+    skipToContent: 'Skip to content',
   },
 
   footer: {
@@ -247,6 +248,11 @@ const en = {
 
     gallery: {
       title: 'Gallery',
+      open: 'Open photo',
+      dialog: 'Photo viewer',
+      close: 'Close',
+      prev: 'Previous photo',
+      next: 'Next photo',
     },
 
     related: {

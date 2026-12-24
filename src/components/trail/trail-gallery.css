@@ -96,3 +96,28 @@
   transform: translateY(-50%);
   font-size: 2rem;
 }
+
+/* Thumbnail button: fills the square exactly like the image did before */
+.gallery-open {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+/* The square clips anything outside it, so the keyboard focus ring is
+   drawn inside the image instead of around the button */
+.gallery-open:focus-visible {
+  outline: none;
+}
+
+.gallery-open:focus-visible .gallery-image {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: -3px;
+}

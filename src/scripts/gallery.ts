@@ -3,17 +3,33 @@ export function initGallery() {
     document.querySelectorAll('.gallery-image'),
   ) as HTMLImageElement[];
 
+  // Each thumbnail sits inside a <button>, so it can be opened with the
+  // keyboard (Enter / Space) as well as with the mouse.
+  const openers = Array.from(
+    document.querySelectorAll('.gallery-open'),
+  ) as HTMLButtonElement[];
+
   const lightbox = document.getElementById('gallery-lightbox');
 
   if (!lightbox) return;
 
-  const preview = lightbox.querySelector('.lightbox-image') as HTMLImageElement;
+  const close = lightbox.querySelector('.lightbox-close') as HTMLButtonElement | null;
+  const prev = lightbox.querySelector('.lightbox-prev') as HTMLButtonElement | null;
+  const next = lightbox.querySelector('.lightbox-next') as HTMLButtonElement | null;
 
-  const close = lightbox.querySelector('.lightbox-close');
-  const prev = lightbox.querySelector('.lightbox-prev');
-  const next = lightbox.querySelector('.lightbox-next');
+  if (!close || !prev || !next || images.length === 0) return;
 
-  if (!preview || !close || !prev || !next) return;
+  // The large image is created here and only added to the page when the
+  // viewer first opens, so the page never contains an <img> without a src.
+  const preview = document.createElement('img');
+  preview.className = 'lightbox-image';
+  preview.alt = '';
+
+  // Keyboard focus moves between these while the viewer is open
+  const focusable = [close, prev, next];
+
+  // Where focus was before the viewer opened, to return it on close
+  let returnFocusTo: HTMLElement | null = null;
 
   let index = 0;
 
@@ -53,23 +69,36 @@ export function initGallery() {
     updateTransform();
   }
 
+  const isOpen = () => !lightbox.classList.contains('hidden');
+
   const show = (i: number) => {
     index = i;
 
     resetZoom();
 
     preview.src = images[index].dataset.fullSrc || images[index].src;
+    preview.alt = images[index].alt;
 
-    lightbox.classList.remove('hidden');
+    if (!preview.isConnected) {
+      lightbox.insertBefore(preview, next);
+    }
+
+    if (!isOpen()) {
+      returnFocusTo = document.activeElement as HTMLElement | null;
+      lightbox.classList.remove('hidden');
+      close.focus();
+    }
   };
 
   const closeLightbox = () => {
     lightbox.classList.add('hidden');
     resetZoom();
+    returnFocusTo?.focus();
+    returnFocusTo = null;
   };
 
-  images.forEach((img, i) => {
-    img.addEventListener('click', () => show(i));
+  openers.forEach((button, i) => {
+    button.addEventListener('click', () => show(i));
   });
 
   close.addEventListener('click', closeLightbox);
@@ -193,12 +222,28 @@ export function initGallery() {
   });
 
   // ------------------------------------------------------------
-  // Escape closes lightbox
+  // Keyboard: Escape closes, arrows change the photo,
+  // Tab stays inside the viewer while it is open
   // ------------------------------------------------------------
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+    if (!isOpen()) return;
+
+    if (e.key === 'Escape') {
       closeLightbox();
+    } else if (e.key === 'ArrowLeft') {
+      show((index - 1 + images.length) % images.length);
+    } else if (e.key === 'ArrowRight') {
+      show((index + 1) % images.length);
+    } else if (e.key === 'Tab') {
+      const current = focusable.indexOf(document.activeElement as HTMLButtonElement);
+      const step = e.shiftKey ? -1 : 1;
+      const target =
+        current === -1
+          ? focusable[0]
+          : focusable[(current + step + focusable.length) % focusable.length];
+      e.preventDefault();
+      target.focus();
     }
   });
 

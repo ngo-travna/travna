@@ -4,6 +4,7 @@ const bg = {
     mission: 'Мисия',
     trails: 'Пътеки',
     events: 'Събития',
+    skipToContent: 'Към съдържанието',
   },
   footer: {
     title: 'ТРЪВНА',
@@ -218,6 +219,11 @@ const bg = {
     },
     gallery: {
       title: 'Галерия',
+      open: 'Отвори снимка',
+      dialog: 'Преглед на снимка',
+      close: 'Затвори',
+      prev: 'Предишна снимка',
+      next: 'Следваща снимка',
     },
     related: {
       title: 'Продължи свързването',

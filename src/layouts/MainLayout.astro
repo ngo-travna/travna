@@ -5,6 +5,7 @@ import latinFontUrl from "@fontsource-variable/sofia-sans/files/sofia-sans-latin
 import cyrillicFontUrl from "@fontsource-variable/sofia-sans/files/sofia-sans-cyrillic-wght-normal.woff2?url";
 import Header from "../components/header/Header.astro";
 import Footer from "../components/footer/Footer.astro";
+import { getTranslations } from "../i18n";
 
 interface Props {
   title: string;
@@ -30,6 +31,7 @@ const bgUrl = new URL(bgPath, site).href;
 const enUrl = new URL(enPath, site).href;
 const canonicalUrl = lang === "en" ? enUrl : bgUrl;
 const ogImage = new URL("/og-image.jpg", site).href;
+const t = getTranslations(lang);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -79,8 +81,11 @@ const ogImage = new URL("/og-image.jpg", site).href;
 
 </head>
 <body>
+    <a class="skip-link" href="#main-content">{t.navigation.skipToContent}</a>
     <Header lang={lang} />
-    <slot />
+    <main id="main-content">
+      <slot />
+    </main>
     <Footer lang={lang} />
 
     <script>

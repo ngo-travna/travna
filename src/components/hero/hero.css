@@ -45,6 +45,7 @@
 .hero-logo {
   flex: 0 0 auto;
   width: clamp(8rem, 12vw, 10rem);
+  height: auto;
   aspect-ratio: 537 / 523;
 }
 
