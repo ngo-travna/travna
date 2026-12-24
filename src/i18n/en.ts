@@ -295,7 +295,7 @@ const en = {
       ],
       paragraphs: [
         'Tryavna Tour 2027 is a mountain sports event in which participants choose a discipline, running or cycling, and a distance, 11, 21 or 51 kilometres. It will take place on 18 September 2027.',
-        'All routes start and finish in Tryavna and loop around the town through the surrounding villages and ridges of the Balkan Mountains. The 11 km route climbs more than 300 metres, the 21 km route climbs more than 600 metres, while the 51 km route climbs almost 2,000 metres and reaches nearly 1,500 metres above sea level.',
+        'All routes start and finish in Tryavna and loop around the town through the surrounding villages and ridges of the Balkan Mountains. The 11 km route climbs almost 300 metres, the 21 km route climbs more than 600 metres, while the 51 km route climbs almost 2,000 metres and reaches nearly 1,500 metres above sea level.',
       ],
       landmarksLead:
         'The routes pass through emblematic places and peaks of the Tryavna Balkan:',
