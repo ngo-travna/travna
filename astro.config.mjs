@@ -25,18 +25,13 @@ export default defineConfig({
         // MapLibre loads the map style, glyphs and tiles from OpenFreeMap, and the
         // optional topographic tiles from BGMountains (bgmtile.kade.si);
         // the trail page fetches its GPX file from Supabase Storage
-        // Cloudflare Web Analytics sends its measurements to cloudflareinsights.com
-        "connect-src 'self' https://tiles.openfreemap.org https://bgmtile.kade.si https://zxnrevcjthhzeczrkhtf.supabase.co https://cloudflareinsights.com",
+        "connect-src 'self' https://tiles.openfreemap.org https://bgmtile.kade.si https://zxnrevcjthhzeczrkhtf.supabase.co",
         "worker-src 'self' blob:",
         "child-src 'self' blob:",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
-      // Cloudflare Web Analytics script, added to every page by Cloudflare Pages
-      scriptDirective: {
-        resources: ["'self'", 'https://static.cloudflareinsights.com'],
-      },
     },
   },
   vite: {
