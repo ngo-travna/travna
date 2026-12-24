@@ -22,7 +22,10 @@ const photos = [
 const profiles = [
   { src: getTryavnaTourImageUrl("track-profile-51K.png"), title: t.tryavnaTour.profiles.title51, alt: t.tryavnaTour.profiles.km51 },
   { src: getTryavnaTourImageUrl("track-profile-21K.png"), title: t.tryavnaTour.profiles.title21, alt: t.tryavnaTour.profiles.km21 },
-  { src: getTryavnaTourImageUrl("track-profile-11K.png"), title: t.tryavnaTour.profiles.title11, alt: t.tryavnaTour.profiles.km11 },
+  // "?v=2": the file was replaced in Supabase under the same name. A new URL gives the
+  // built image a new file name, so caches that still hold the old one are bypassed.
+  // When the file is replaced again, raise the number.
+  { src: `${getTryavnaTourImageUrl("track-profile-11K.png")}?v=2`, title: t.tryavnaTour.profiles.title11, alt: t.tryavnaTour.profiles.km11 },
 ];
 
 const events = [
