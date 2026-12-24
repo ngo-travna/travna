@@ -61,6 +61,11 @@
   color: var(--color-primary);
 }
 
+/* Dark mode: the dark green would be almost invisible on the dark background */
+html[data-theme='dark'] .tour-facts strong {
+  color: var(--color-text);
+}
+
 .tour-facts span {
   font-size: 0.95rem;
   font-weight: 600;

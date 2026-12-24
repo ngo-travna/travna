@@ -144,13 +144,16 @@ const events = [
 
   <dialog class="profile-dialog" aria-label={t.tryavnaTour.profiles.open}>
     <button type="button" class="profile-close" aria-label={t.tryavnaTour.profiles.close}>×</button>
-    <img class="profile-full" src="" alt="" />
+    <!-- The large image is added by the script below when the dialog first opens -->
   </dialog>
 </section>
 
 <script>
   const dialog = document.querySelector<HTMLDialogElement>(".profile-dialog");
-  const full = dialog?.querySelector<HTMLImageElement>(".profile-full");
+  // Created here so the page never contains an <img> without a src
+  const full = document.createElement("img");
+  full.className = "profile-full";
+  full.alt = "";
   const phone = window.matchMedia("(max-width: 640px)");
 
   document.querySelectorAll<HTMLButtonElement>(".profile-trigger").forEach((trigger) => {
@@ -158,6 +161,7 @@ const events = [
       if (!phone.matches || !dialog || !full) return;
       full.src = trigger.dataset.full ?? "";
       full.alt = trigger.dataset.alt ?? "";
+      if (!full.isConnected) dialog.append(full);
       dialog.showModal();
     });
   });

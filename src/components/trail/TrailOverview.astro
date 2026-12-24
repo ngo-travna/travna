@@ -48,13 +48,13 @@ const formattedLastVisited = new Date(trail.lastVisited).toLocaleDateString(
       <div class="overview-row">
         <span class="label">{t.trails.overview.status}</span>
         <span class="value">{trail.status === "maintained" &&
-          `🟢  ${t.trails.list.status.maintained}`}
+          <><span aria-hidden="true">🟢</span> {t.trails.list.status.maintained}</>}
 
         {trail.status === "partly_maintained" &&
-          `🟡  ${t.trails.list.status.partly_maintained}`}
+          <><span aria-hidden="true">🟡</span> {t.trails.list.status.partly_maintained}</>}
 
         {trail.status === "passed_by_travna" &&
-          `🔵  ${t.trails.list.status.passed_by_travna}`}</span>
+          <><span aria-hidden="true">🔵</span> {t.trails.list.status.passed_by_travna}</>}</span>
       </div>
 
       {trail.status !== "passed_by_travna" && (

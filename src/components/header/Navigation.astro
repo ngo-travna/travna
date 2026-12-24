@@ -13,7 +13,7 @@ const navigation = getNavigation(lang === "en");
 const t = getTranslations(lang);
 ---
 
-<nav id="main-navigation" class="main-nav">
+<nav id="main-navigation" class="main-nav" aria-label={t.navigation.mainMenu}>
   <ul class="nav-list">
 
     {navigation.map((item) => (

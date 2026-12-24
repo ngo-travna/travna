@@ -5,6 +5,10 @@ const en = {
     trails: 'Trails',
     events: 'Events',
     skipToContent: 'Skip to content',
+    mainMenu: 'Main menu',
+    language: 'Language',
+    menuToggle: 'Open or close the menu',
+    themeToggle: 'Switch light or dark mode',
   },
 
   footer: {

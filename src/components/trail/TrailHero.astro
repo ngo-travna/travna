@@ -40,7 +40,7 @@ const status = statusConfig[trail.status];
     <div class="container">
       <h1>{trail.title}</h1>
       <span class:list={["trail-badge", `status-${trail.status}`]}>
-        {status.icon} {status.label}
+        <span aria-hidden="true">{status.icon}</span> {status.label}
       </span>
     </div>
   </div>

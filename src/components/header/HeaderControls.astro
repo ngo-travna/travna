@@ -18,7 +18,7 @@ const t = getTranslations(lang);
 
   <a href={isEnglish ? "/en/donate" : "/donate"} class="donate-pill donate-pill-header">{t.donate.nav}</a>
 
-  <nav class="language-switch" aria-label="Language">
+  <nav class="language-switch" aria-label={t.navigation.language}>
     
      <a href="/"
       class={`language-button ${!isEnglish ? "active" : ""}`}
@@ -38,7 +38,7 @@ const t = getTranslations(lang);
   class="menu-button"
   id="menu-toggle"
   type="button"
-  aria-label="Toggle navigation menu"
+  aria-label={t.navigation.menuToggle}
   aria-controls="main-navigation"
   aria-expanded="false">
 
@@ -55,7 +55,7 @@ const t = getTranslations(lang);
   <button
     id="theme-toggle"
     class="theme-button"
-    aria-label="Toggle theme"
+    aria-label={t.navigation.themeToggle}
     type="button">
     <span class="sun-icon">
       <SunIcon />

@@ -5,6 +5,10 @@ const bg = {
     trails: 'Пътеки',
     events: 'Събития',
     skipToContent: 'Към съдържанието',
+    mainMenu: 'Основно меню',
+    language: 'Език',
+    menuToggle: 'Отвори или затвори менюто',
+    themeToggle: 'Смени светъл или тъмен режим',
   },
   footer: {
     title: 'ТРЪВНА',
