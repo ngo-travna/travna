@@ -105,7 +105,8 @@
   background: var(--color-primary);
 }
 
-/* Footer line sits flush against the bottom of the hero image (home page). */
-.hero + .site-footer {
+/* Footer line sits flush against the bottom of the hero image (home page).
+   The hero is inside <main>, so the rule looks at the <main> that ends with it. */
+main:has(> .hero:last-child) + .site-footer {
   margin-top: 0;
 }
