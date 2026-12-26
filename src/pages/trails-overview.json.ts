@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { supabase } from "../lib/supabase";
 import { gpxToSimplifiedLines } from "../lib/gpx-simplify";
+import { fetchGpxText } from "../lib/gpx-source";
 
 // Generated once at build time: every trail's GPX is downloaded here,
 // simplified, and written as one small static JSON file. The overview map on
@@ -20,9 +21,7 @@ export const GET: APIRoute = async () => {
   await Promise.all(
     (trails ?? []).map(async (trail) => {
       try {
-        const response = await fetch(trail.gpx_file as string);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const lines = gpxToSimplifiedLines(await response.text());
+        const lines = gpxToSimplifiedLines(await fetchGpxText(trail.gpx_file as string));
         if (lines.length > 0) result[trail.slug] = lines;
       } catch (err) {
         console.warn(`Overview map: skipping ${trail.slug}:`, err);

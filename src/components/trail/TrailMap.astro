@@ -17,6 +17,6 @@ const t = getTranslations(lang);
 <section class="trail-map">
   <div class="container">
     <h2>{t.trails.map.title}</h2>
-    <TrailMapClient gpx={trail.gpx} topoLabels={t.trails.mapSwitch} />
+    <TrailMapClient track={trail.gpx ? `/trail-tracks/${trail.slug}.json` : ""} topoLabels={t.trails.mapSwitch} />
   </div>
 </section>

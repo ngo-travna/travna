@@ -16,7 +16,6 @@
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/sofia-sans": "^5.3.1",
     "@supabase/supabase-js": "^2.112.1",
-    "@tmcw/togeojson": "^7.1.2",
     "astro": "^7.2.10",
     "lucide-astro": "^0.556.0",
     "maplibre-gl": "^6.0.0",

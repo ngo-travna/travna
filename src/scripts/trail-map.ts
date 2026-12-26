@@ -1,4 +1,4 @@
-import { loadGpx } from '../lib/gpx';
+import type { FeatureCollection } from 'geojson';
 import { addTopoSwitch } from './map-topo';
 
 // maplibre-gl (~1.4MB uncompressed with its worker) is dynamically imported
@@ -10,10 +10,12 @@ export async function initTrailMap() {
 
   if (!container) return;
 
-  const gpx = container.dataset.gpx;
+  // A small, simplified GeoJSON track generated at build time
+  // (src/pages/trail-tracks/[slug].json.ts), served from this site.
+  const trackUrl = container.dataset.track;
 
-  if (!gpx) {
-    console.error('No GPX file specified.');
+  if (!trackUrl) {
+    console.error('No track file specified.');
     return;
   }
 
@@ -38,11 +40,15 @@ export async function initTrailMap() {
   if (container.dataset.topoLabels) {
     addTopoSwitch(map, container, JSON.parse(container.dataset.topoLabels));
   }
-  loadGpx(gpx)
+  fetch(trackUrl)
+    .then((response) => {
+      if (!response.ok) throw new Error(`Unable to load track: ${trackUrl}`);
+      return response.json() as Promise<FeatureCollection>;
+    })
     .then((geojson) => {
       // The map's own 'load' event may already have fired by the time the
-      // GPX file has finished fetching/parsing (GPX files can be slower to
-      // load than the map style/tiles, especially on larger tracks). If we
+      // track file has finished fetching (it can arrive after the map
+      // style/tiles). If we
       // only ever registered a 'load' listener here, it would silently never
       // fire in that case and the track line would never be drawn - while
       // the markers below (added unconditionally) would still show up. So
