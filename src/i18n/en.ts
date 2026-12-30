@@ -130,6 +130,15 @@ const en = {
       },
     },
 
+    association: {
+      title: 'Our association',
+      name: 'MOUNTAIN SPORTS CLUB TRAVNA',
+      status: 'Non-profit association registered for public-benefit activity',
+      uicLabel: 'UIC (ЕИК)',
+      seatLabel: 'Registered seat',
+      seat: 'Tryavna, Bulgaria',
+    },
+
     contact: {
       title: 'Contact',
       email: 'Email',
