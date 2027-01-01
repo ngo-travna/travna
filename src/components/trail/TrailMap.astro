@@ -2,6 +2,7 @@
 import "./trail-map.css";
 import "../../styles/map-switch.css";
 import TrailMapClient from "./TrailMapClient.astro";
+import { Download } from "../../lib/icons";
 import type { Trail } from "../../types/trail";
 import type { Lang } from "../../i18n";
 import { getTranslations } from "../../i18n";
@@ -18,5 +19,13 @@ const t = getTranslations(lang);
   <div class="container">
     <h2>{t.trails.map.title}</h2>
     <TrailMapClient track={trail.gpx ? `/trail-tracks/${trail.slug}.json` : ""} topoLabels={t.trails.mapSwitch} />
+    {trail.gpx && (
+      <p class="trail-gpx">
+        <a href={`/gpx/${trail.slug}.gpx`} download={`${trail.slug}.gpx`}>
+          <Download size={16} aria-hidden="true" />
+          {t.trails.map.downloadGpx}
+        </a>
+      </p>
+    )}
   </div>
 </section>

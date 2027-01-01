@@ -229,6 +229,7 @@ const bg = {
     },
     map: {
       title: 'Карта на пътеката',
+      downloadGpx: 'Изтегли GPX',
     },
     gallery: {
       title: 'Галерия',

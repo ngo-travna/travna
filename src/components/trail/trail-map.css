@@ -11,3 +11,24 @@
   color: var(--color-text);
   text-align: center;
 }
+
+.trail-gpx {
+  margin-top: 0.75rem;
+  text-align: right;
+}
+
+.trail-gpx a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  text-decoration: none;
+}
+
+.trail-gpx a:hover,
+.trail-gpx a:focus-visible {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

@@ -1,4 +1,5 @@
 export {
+  Download,
   Sun,
   Moon,
   Menu,

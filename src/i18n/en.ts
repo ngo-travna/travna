@@ -257,6 +257,7 @@ const en = {
     },
     map: {
       title: 'Trail map',
+      downloadGpx: 'Download GPX',
     },
 
     gallery: {
