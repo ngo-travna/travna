@@ -29,4 +29,9 @@ export {
   TentTree,
   Waypoints,
   ClockArrowUp,
+  TrendingUp,
+  Clock,
+  CircleCheck,
+  CheckCheck,
+  CalendarCheck,
 } from 'lucide-astro';

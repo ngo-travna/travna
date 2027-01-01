@@ -1,5 +1,15 @@
 ---
 import "./trail-overview.css";
+import {
+  Route,
+  TrendingUp,
+  Mountain,
+  Clock,
+  CircleCheck,
+  CheckCheck,
+  Footprints,
+  CalendarCheck,
+} from "../../lib/icons";
 import type { Trail } from "../../types/trail";
 import type { Lang } from "../../i18n";
 import { getTranslations } from "../../i18n";
@@ -19,50 +29,59 @@ const formattedLastVisited = new Date(trail.lastVisited).toLocaleDateString(
     year: "numeric",
   },
 );
+
+const stats = [
+  { Icon: Route, label: t.trails.overview.distance, value: trail.distance, unit: isEnglish ? "km" : "км" },
+  { Icon: TrendingUp, label: t.trails.overview.elevationGain, value: trail.elevationGain, unit: isEnglish ? "m" : "м" },
+  { Icon: Mountain, label: t.trails.overview.highestPoint, value: trail.highestPoint, unit: isEnglish ? "m" : "м" },
+  { Icon: Clock, label: t.trails.overview.estimatedTime, value: trail.durationHours, unit: isEnglish ? "h" : "ч" },
+];
+
+const statusIcons = {
+  maintained: CircleCheck,
+  partly_maintained: CheckCheck,
+  passed_by_travna: Footprints,
+} as const;
+const StatusIcon = statusIcons[trail.status as keyof typeof statusIcons];
 ---
 <section class="trail-overview">
   <div class="container">
     <h2>{t.trails.overview.title}</h2>
 
     <div class="overview-card">
-      <div class="overview-row">
-  <span class="label">{t.trails.overview.distance}</span>
-  <span class="value">{trail.distance} {isEnglish ? "km" : "км"}</span>
-</div>
+      <dl class="overview-stats">
+        {stats.map(({ Icon, label, value, unit }) => (
+          <div class="overview-stat">
+            <Icon size={30} aria-hidden="true" />
+            <div>
+              <dt>{label}</dt>
+              <dd>{value} <span class="unit">{unit}</span></dd>
+            </div>
+          </div>
+        ))}
+      </dl>
 
-<div class="overview-row">
-  <span class="label">{t.trails.overview.elevationGain}</span>
-  <span class="value">{trail.elevationGain} {isEnglish ? "m" : "м"}</span>
-</div>
-
-<div class="overview-row">
-  <span class="label">{t.trails.overview.highestPoint}</span>
-  <span class="value">{trail.highestPoint} {isEnglish ? "m" : "м"}</span>
-</div>
-
-<div class="overview-row">
-  <span class="label">{t.trails.overview.estimatedTime}</span>
-  <span class="value">{trail.durationHours} {isEnglish ? "h" : "ч"}</span>
-</div>
-
-      <div class="overview-row">
-        <span class="label">{t.trails.overview.status}</span>
-        <span class="value">{trail.status === "maintained" &&
-          <><span aria-hidden="true">🟢</span> {t.trails.list.status.maintained}</>}
-
-        {trail.status === "partly_maintained" &&
-          <><span aria-hidden="true">🟡</span> {t.trails.list.status.partly_maintained}</>}
-
-        {trail.status === "passed_by_travna" &&
-          <><span aria-hidden="true">🔵</span> {t.trails.list.status.passed_by_travna}</>}</span>
-      </div>
-
-      {trail.status !== "passed_by_travna" && (
-        <div class="overview-row">
-          <span class="label">{t.trails.overview.lastMaintenance}</span>
-          <span class="value">{formattedLastVisited}</span>
+      <dl class="overview-meta">
+        <div class="overview-meta-item">
+          <dt>{t.trails.overview.status}</dt>
+          <dd>
+            <span class={`status-badge status-${trail.status}`}>
+              {StatusIcon && <StatusIcon size={18} aria-hidden="true" />}
+              {t.trails.list.status[trail.status]}
+            </span>
+          </dd>
         </div>
-      )}
+
+        {trail.status !== "passed_by_travna" && (
+          <div class="overview-meta-item">
+            <dt>
+              <CalendarCheck size={20} aria-hidden="true" />
+              {t.trails.overview.lastMaintenance}
+            </dt>
+            <dd>{formattedLastVisited}</dd>
+          </div>
+        )}
+      </dl>
     </div>
   </div>
 </section>
