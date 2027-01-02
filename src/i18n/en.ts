@@ -139,6 +139,13 @@ const en = {
       seat: 'Tryavna, Bulgaria',
     },
 
+    font: {
+      title: 'Bulgarian typeface',
+      before: 'This website uses the Sofia Sans typeface and supports the ',
+      linkText: 'Bulgarian Cyrillic initiative',
+      after: ', which promotes the correct Bulgarian letterforms on the web.',
+    },
+
     contact: {
       title: 'Contact',
       email: 'Email',

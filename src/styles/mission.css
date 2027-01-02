@@ -182,6 +182,37 @@
 }
 
 /* ============================================================
+   Font note
+   ============================================================ */
+
+.mission-font {
+  padding: 2rem 0 clamp(1rem, 4vw, 2rem);
+}
+
+.mission-font h2 {
+  margin-bottom: clamp(1rem, 4vw, 2rem);
+  text-align: center;
+}
+
+.font-note {
+  max-width: 60ch;
+  margin: 0 auto;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.font-note a {
+  color: var(--color-secondary);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.font-note a:hover {
+  color: var(--color-primary);
+}
+
+/* ============================================================
    Contact
    ============================================================ */
 
