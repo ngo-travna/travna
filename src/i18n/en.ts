@@ -140,10 +140,10 @@ const en = {
     },
 
     font: {
-      title: 'Bulgarian typeface',
-      before: 'This website uses the Sofia Sans typeface and supports the ',
-      linkText: 'Bulgarian Cyrillic initiative',
-      after: ', which promotes the correct Bulgarian letterforms on the web.',
+      title: 'Bulgarian Cyrillic',
+      before: 'TRAVNA supports the ',
+      linkText: '“Bulgarian Cyrillic” initiative',
+      after: ', which promotes the correct writing of Bulgarian letters. On its website and in its publications, the Association uses the Sofia Sans typeface.',
     },
 
     contact: {
