@@ -307,12 +307,12 @@ const en = {
       title: 'Three distances, two disciplines, one event',
       facts: [
         { value: '18 September 2027', label: 'Date' },
-        { value: '11K, 21K, 51K', label: 'Distances' },
+        { value: '11K, 24K, 51K', label: 'Distances' },
         { value: '1,488 m', label: 'Highest point' },
       ],
       paragraphs: [
-        'Tryavna Tour 2027 is a mountain sports event in which participants choose a discipline, running or cycling, and a distance, 11, 21 or 51 kilometres. It will take place on 18 September 2027.',
-        'All routes start and finish in Tryavna and loop around the town through the surrounding villages and ridges of the Balkan Mountains. The 11 km route climbs almost 300 metres, the 21 km route climbs more than 600 metres, while the 51 km route climbs almost 2,000 metres and reaches nearly 1,500 metres above sea level.',
+        'Tryavna Tour 2027 is a mountain sports event in which participants choose a discipline, running or cycling, and a distance, 11, 24 or 51 kilometres. It will take place on 18 September 2027.',
+        'All routes start and finish in Tryavna and loop around the town through the surrounding villages and ridges of the Balkan Mountains. The 11 km route climbs almost 300 metres, the 24 km route climbs more than 700 metres, while the 51 km route climbs almost 2,000 metres and reaches nearly 1,500 metres above sea level.',
       ],
       landmarksLead:
         'The routes pass through emblematic places and peaks of the Tryavna Balkan:',
@@ -327,10 +327,10 @@ const en = {
     },
     profiles: {
       km11: 'Map and elevation profile of the 11K route',
-      km21: 'Map and elevation profile of the 21K route',
+      km24: 'Map and elevation profile of the 24K route',
       km51: 'Map and elevation profile of the 51K route',
       title11: 'Tryavna Tour 11K – track profile',
-      title21: 'Tryavna Tour 21K – track profile',
+      title24: 'Tryavna Tour 24K – track profile',
       title51: 'Tryavna Tour 51K – track profile',
       note: 'The images are indicative. The exact routes will be uploaded before the event.',
       open: 'Open full screen',
